@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Food</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
+
+    <form action="{% url 'submit_order' %}" method="POST" class="bg-white p-20 rounded-lg shadow-md">
+        {% csrf_token %}
+        <h2 class="text-xl font-bold mb-4">Order Your Food</h2>
+
+        <label class="block mb-2">Select Dosa:</label>
+        <select name="dosa" class="w-full p-2 border rounded mb-4">
+            <option value="Masala Dosa">Masala Dosa</option>
+            <option value="Plain Dosa">Plain Dosa</option>
+            <option value="Rava Dosa">Rava Dosa</option>
+        </select>
+
+        <label class="block mb-2">Select South Indian Dish:</label>
+        <select name="south_indian" class="w-full p-2 border rounded mb-4">
+            <option value="Idli">Idli</option>
+            <option value="Vada">Vada</option>
+            <option value="Uttapam">Uttapam</option>
+        </select>
+
+        <label class="block mb-2">Select Beverage:</label>
+        <select name="beverage" class="w-full p-2 border rounded mb-4">
+            <option value="Coffee">Coffee</option>
+            <option value="Tea">Tea</option>
+        </select>
+
+        <button type="submit" class="w-full bg-green-900 text-white p-2 rounded">Submit Order</button>
+    </form>
+
+</body>
+</html>
